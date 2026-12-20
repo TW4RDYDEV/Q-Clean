@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Q-Clean</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-defs" aria-hidden="true">
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3M3 12h18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7-9 9m8 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M5 13h14"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 14h18m-5 2.5h.1m-3 0h.1"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></symbol>
+  </svg>
+  <header class="titlebar">
+    <div class="wordmark pywebview-drag-region">
+      <strong>Q-Clean</strong><span>by <b>TWARDY</b></span>
+    </div>
+    <div class="drag-area pywebview-drag-region"></div>
+    <label class="theme-control"><span class="sr-only">Appearance</span><select id="theme-select" title="Appearance" aria-label="Appearance"><option value="system">System theme</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <span id="mode" class="mode">Connecting</span>
+    <span class="titlebar-line"></span>
+    <div class="window-actions">
+      <button class="window-btn" data-window="minimize" aria-label="Minimize"><svg><use href="#i-minimize"/></svg></button>
+      <button class="window-btn" data-window="maximize" aria-label="Maximize or restore"><svg><use href="#i-maximize"/></svg></button>
+      <button class="window-btn close-window" data-window="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+  <main class="main-scroll" id="main-scroll">
+    <div class="workspace">
+      <section class="overview" aria-labelledby="overview-title">
+        <div class="overview-left">
+          <h1 id="overview-title">Cleanup</h1>
+          <div class="drive-line">
+            <svg><use href="#i-drive"/></svg><strong id="drive-name">System drive</strong>
+            <span class="divider-dot"></span><span id="drive-free">—</span>
+          </div>
+          <div class="drive-meter"><span id="drive-fill"></span></div>
+          <div class="drive-stats"><span id="drive-capacity">—</span><span id="drive-total">—</span></div>
+          <div id="space-comparison" class="space-comparison" hidden>
+            <span>Free before <b id="space-before">—</b></span>
+            <span aria-hidden="true" class="comparison-arrow">→</span>
+            <span>Free after <b id="space-after">—</b></span>
+          </div>
+        </div>
+        <div class="overview-right">
+          <div class="readout">
+            <span id="metric-label" class="readout-label">Recoverable storage</span>
+            <div class="metric"><span id="amount">—</span><span id="unit"></span></div>
+            <span id="metric-description" class="readout-description">Scan selected categories to estimate</span>
+          </div>
+          <div class="readout-stats">
+            <div><span id="file-label">Eligible files</span><strong id="file-count">—</strong></div>
+            <div><span id="bin-label">Recycle Bin items</span><strong id="bin-count">—</strong></div>
+          </div>
+        </div>
+      </section>
+      <div class="category-heading">
+        <div class="category-heading-title"><h2>Categories</h2><span id="selected-count">Select items to scan</span></div>
+        <div class="selection-actions"><button class="text-action" id="defaults">Restore defaults</button><span class="action-separator"></span><button class="text-action" id="clear">Clear selection</button></div>
+      </div>
+      <section class="cleanup-table" aria-label="Cleanup categories">
+        <div class="table-header"><span></span><span>Category</span><span class="status-column">Status</span><span class="estimate-column">Estimate</span></div>
+        <div id="category-list" class="category-list"></div>
+      </section>
+      <div class="table-foot">
+        <span><span class="privacy-dot"></span> Local processing. No personal folders are targeted.</span>
+        <button id="report" class="report-link"><svg><use href="#i-list"/></svg>Activity &amp; results</button>
+      </div>
+      <div id="activity-list" class="sr-only" aria-live="polite"></div>
+    </div>
+  </main>
+  <footer class="command-dock" aria-label="Cleanup actions">
+    <div class="dock-content">
+      <div class="dock-status">
+        <div class="status-line" id="summary-status"><span class="status-dot"></span><span id="status-text">Ready to scan</span></div>
+        <div class="status-description" id="footer-status">Initializing Q-Clean…</div>
+        <div class="active-progress" id="active-progress" hidden>
+          <div class="progress-row"><span id="progress-label">Working…</span><span id="progress-percent">0%</span></div>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+        </div>
+      </div>
+      <div class="dock-actions">
+        <button class="storage-link" id="storage" title="Windows Storage settings"><svg><use href="#i-drive"/></svg><span>Storage settings</span><svg class="external"><use href="#i-external"/></svg></button>
+        <div class="magnet-shell"><button class="action primary magnetic" id="scan-button"><svg><use href="#i-scan"/></svg><span>Scan selected</span></button></div>
+        <div class="magnet-shell"><button class="action secondary magnetic" id="clean-button" disabled><span>Clean selected</span><svg><use href="#i-arrow"/></svg></button></div>
+        <button class="action stop-button" id="cancel-button" hidden><svg><use href="#i-stop"/></svg>Stop</button>
+      </div>
+    </div>
+    <div class="dock-footer"><span id="version">v1.0.0</span><button id="info" aria-label="About Q-Clean">About <svg><use href="#i-info"/></svg></button></div>
+  </footer>
+  <div id="dialog-overlay" class="dialog-overlay" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" aria-label="Close dialog"><svg><use href="#i-close"/></svg></button>
+      <div id="dialog-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Python / dependency environments
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+pip-wheel-metadata/
+*.egg-info/
+
+# Generated distributions and previews
+build/
+dist/
+*.spec
+*.exe
+*.zip
+/docs/design-preview.html
+/docs/screenshots/
+/docs/development-benchmark.json
+
+# Local configuration, credentials, logs and editors
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+*.tmp
+*.bak
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
