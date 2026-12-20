@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — window management
+
+- Native Windows title bar and resizable borders, including system Snap and maximize/restore.
+- Responsive compact layout for split-screen windows and smaller displays.
+- Replaced the HTML demo in the documentation with a real screenshot.
+
 ## 1.0.0 — first public release version
 
 - Local Windows storage cleanup with scan-before-delete workflow.

@@ -5,7 +5,7 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const busyStages = new Set(["scanning","cleaning","stopping","starting"]);
 let categories = [], selected = new Set(), rows = new Map(), stage = "boot", report = null;
 let activity = [], pollTimer = null, booted = false, pendingInvalidate = Promise.resolve(), toastTimer;
-let lastMetric = "", lastActivity = "", lastRowsKey = "", lastFocus = null, closeAfterStop = false;
+let lastMetric = "", lastActivity = "", lastRowsKey = "", lastFocus = null;
 let themePreference = "system", systemDrive = "", awaitingCleanupResult = false;
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 const api = () => window.pywebview?.api;
@@ -198,7 +198,6 @@ async function poll(){
     if(report?.disk)renderDisk(report.disk);
     render(data.progress);
     if(isBusy())pollTimer=setTimeout(poll,250);
-    else if(closeAfterStop){closeAfterStop=false;awaitingCleanupResult=false;await call("close");}
     else if(awaitingCleanupResult){
       awaitingCleanupResult=false;
       if(["cleaned","clean_cancelled"].includes(stage)&&report)cleanupSummary(report);
@@ -432,16 +431,6 @@ function aboutDialog(){
   openDialog(c);
 }
 
-function closeWindow(){
-  if(!isBusy()){call("close").catch(e=>toast(e.message));return;}
-  const c=elem("div");c.append(elem("h2","","Stop and close?"));
-  c.append(elem("p","","Q-Clean will finish the current operation and stop. Already deleted files cannot be recovered."));
-  const actions=elem("div","dialog-actions");
-  const back=elem("button","dialog-btn","Keep open");back.addEventListener("click",closeDialog);
-  const stop=elem("button","dialog-btn danger","Stop and close");stop.addEventListener("click",async()=>{closeDialog();closeAfterStop=true;await call("cancel");});
-  actions.append(back,stop);c.append(actions);openDialog(c);
-}
-
 function magnet(){
   // Low-amplitude transform; no perpetual animation or pointer-tracking outside buttons.
   for(const shell of document.querySelectorAll(".magnet-shell")){
@@ -492,7 +481,11 @@ document.addEventListener("keydown",e=>{
   }
 });
 $("storage").addEventListener("click",async()=>{try{const res=await call("open_storage");if(!res.ok)throw new Error(res.error)}catch(e){toast("Open Settings → System → Storage manually.")}});
-document.querySelectorAll("[data-window]").forEach(btn=>btn.addEventListener("click",()=>{if(btn.dataset.window==="close")closeWindow();else call(btn.dataset.window==="minimize"?"minimize":"toggle_maximize").catch(e=>toast(e.message))}));
+if ("ResizeObserver" in window) {
+  const dock = document.querySelector(".command-dock");
+  const updateDockHeight = () => document.documentElement.style.setProperty("--dock-height", (dock.offsetHeight + 8) + "px");
+  new ResizeObserver(updateDockHeight).observe(dock);
+}
 applyTheme("system");magnet();render();
 window.addEventListener("pywebviewready",bootstrap);
 if(api())bootstrap();

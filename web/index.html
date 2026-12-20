@@ -16,25 +16,17 @@
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7-9 9m8 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.2"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M5 13h14"/></symbol>
-    <symbol id="i-maximize" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></symbol>
     <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
     <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 14h18m-5 2.5h.1m-3 0h.1"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></symbol>
   </svg>
   <header class="titlebar">
-    <div class="wordmark pywebview-drag-region">
+    <div class="wordmark">
       <strong>Q-Clean</strong><span>by <b>TWARDY</b></span>
     </div>
-    <div class="drag-area pywebview-drag-region"></div>
+    <div class="toolbar-spacer" aria-hidden="true"></div>
     <label class="theme-control"><span class="sr-only">Appearance</span><select id="theme-select" title="Appearance" aria-label="Appearance"><option value="system">System theme</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
     <span id="mode" class="mode">Connecting</span>
-    <span class="titlebar-line"></span>
-    <div class="window-actions">
-      <button class="window-btn" data-window="minimize" aria-label="Minimize"><svg><use href="#i-minimize"/></svg></button>
-      <button class="window-btn" data-window="maximize" aria-label="Maximize or restore"><svg><use href="#i-maximize"/></svg></button>
-      <button class="window-btn close-window" data-window="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
-    </div>
   </header>
   <main class="main-scroll" id="main-scroll">
     <div class="workspace">
@@ -97,7 +89,7 @@
         <button class="action stop-button" id="cancel-button" hidden><svg><use href="#i-stop"/></svg>Stop</button>
       </div>
     </div>
-    <div class="dock-footer"><span id="version">v1.0.0</span><button id="info" aria-label="About Q-Clean">About <svg><use href="#i-info"/></svg></button></div>
+    <div class="dock-footer"><span id="version">v1.0.1</span><button id="info" aria-label="About Q-Clean">About <svg><use href="#i-info"/></svg></button></div>
   </footer>
   <div id="dialog-overlay" class="dialog-overlay" hidden>
     <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">

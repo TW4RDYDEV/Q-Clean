@@ -4,9 +4,15 @@
 
 Recover disk space by reviewing and removing temporary files and selected caches. Q-Clean runs locally, with no account, telemetry or background service.
 
+## Preview
+
+![Q-Clean in dark mode, after a scan](docs/images/q-clean.webp)
+
+*Screenshot from the original v1.0.0 release. v1.0.1 uses the native Windows title bar and a responsive layout.*
+
 ## Download
 
-Download `Q-Clean-v1.0.0-windows-x64.zip` from [Releases](https://github.com/TW4RDYDEV/Q-Clean/releases), extract it and run `Q-Clean.exe`.
+Download the latest Windows x64 ZIP from [Releases](https://github.com/TW4RDYDEV/Q-Clean/releases), extract it and run `Q-Clean.exe`.
 
 - Windows x64; tested by the author on Windows 11.
 - Microsoft Edge [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) required.
@@ -38,6 +44,8 @@ Q-Clean does **not** target personal Documents, Downloads, browser history, cook
 
 ## Built for control
 
+- Native Windows resizing, maximize/restore and Snap (when enabled in Windows settings).
+
 - Scan before deletion, explicit confirmation and a detailed cleanup summary.
 - Known cleanup locations, file-metadata rechecks and safeguards against reparse points and hard links.
 - No forced unlocking, automatic administrator elevation or permission changes.
@@ -54,8 +62,6 @@ Install 64-bit [Python 3.12](https://www.python.org/downloads/) and WebView2 on 
 - `Build-Q-Clean.bat` — run the fixture tests and build a portable executable.
 
 The build produces `dist/Q-Clean.exe`, a versioned Windows ZIP and `dist/SHA256SUMS.txt`.
-
-To explore the interface with simulated data, run `python tools/generate_preview.py` and open `docs/design-preview.html`. The preview cannot access or delete files.
 
 ### Tests
 

@@ -1,4 +1,11 @@
-# Release verification — v1.0.0
+# Release verification
+
+## v1.0.1
+- Native frame and compact layout; test resizing from all edges, Windows Snap left/right/top, maximize/restore, Win + arrow shortcuts, 100–200% scaling and secondary monitors.
+- Verify close during a scan requests cancellation and keeps the window open until the operation finishes.
+- Automated UI tests use fake data in Chromium and do not verify Windows shell Snap.
+
+## v1.0.0
 
 ## Completed
 - 33 isolated fixture tests passed during development.

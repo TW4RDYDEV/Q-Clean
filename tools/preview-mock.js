@@ -1,4 +1,4 @@
-/* Only loaded by the standalone interactive preview. No native or filesystem access. */
+/* Only loaded by automated UI tests. No native or filesystem access. */
 (() => {
  const MiB=1024**2, GiB=1024**3;
  const cats=[
@@ -26,7 +26,7 @@
  }
  let report=snapshot(categories.map(c=>c.key)); log("Sample scan · no files accessed","success");
  window.pywebview={api:{
-  bootstrap:async()=>({version:"1.0.0",admin:true,categories,disk,theme}),
+  bootstrap:async()=>({version:"1.0.1",admin:true,categories,disk,theme}),
   status:async()=>({stage,report,activity,progress}),
   set_theme:async value=>{theme=value;return {ok:true}},
   invalidate:async()=>{stage="idle";report=null;return {ok:true}},
@@ -79,7 +79,6 @@
    }else{stage="scan_cancelled";report=null}
    log("Sample operation stopped","warning");return {ok:true}
   },
-  open_storage:async()=>({ok:false,error:"Preview only"}),
-  close:async()=>({ok:false}),minimize:async()=>({ok:false}),toggle_maximize:async()=>({ok:false})
+  open_storage:async()=>({ok:false,error:"Test mock only"})
  }};
 })();

@@ -40,11 +40,5 @@ jobs:
         run: |
           python -m pip install playwright==1.52.0
           python -m playwright install chromium
-      - name: Test interactive design and capture screenshots
+      - name: Test responsive interface against isolated fake API
         run: python tools/test_preview.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Q-Clean-preview-screenshots
-          path: docs/screenshots/
-          if-no-files-found: ignore

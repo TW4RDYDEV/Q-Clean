@@ -3,3 +3,4 @@
 *.md text eol=lf
 *.ico binary
 *.png binary
+*.webp binary

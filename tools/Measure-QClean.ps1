@@ -45,7 +45,7 @@ foreach ($key in $end.Keys) {
     $working += $end[$key].Working
 }
 $record = [ordered]@{
-    version = '1.0.0'
+    version = '1.0.1'
     approximate_interactive_startup_ms = [Math]::Round($ready)
     sample_seconds = [Math]::Round($elapsed, 2)
     processes_in_tree = $end.Count

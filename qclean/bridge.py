@@ -30,19 +30,10 @@ class Bridge:
         self._history: deque[dict] = deque(maxlen=100)
         self._sequence = 0
         self._window = None
-        self._maximized = False
 
     def _bind_window(self, window):
         self._window = window
-        window.events.maximized += self._on_maximized
-        window.events.restored += self._on_restored
         window.events.closing += self._on_closing
-
-    def _on_maximized(self):
-        self._maximized = True
-
-    def _on_restored(self):
-        self._maximized = False
 
     def _on_closing(self):
         with self._lock:
@@ -296,23 +287,3 @@ class Bridge:
             return {"ok": True}
         except OSError as exc:
             return {"ok": False, "error": str(exc)}
-
-    def minimize(self):
-        if self._window:
-            self._window.minimize()
-
-    def toggle_maximize(self):
-        if self._window:
-            if self._maximized:
-                self._window.restore()
-            else:
-                self._window.maximize()
-        return {"maximized": self._maximized}
-
-    def close(self):
-        with self._lock:
-            if self._stage in ("scanning", "cleaning", "stopping"):
-                return {"ok": False, "error": "Cancel the running operation first"}
-        if self._window:
-            self._window.destroy()
-        return {"ok": True}
